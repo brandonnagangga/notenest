@@ -27,6 +27,7 @@ import { TaskEditorModal } from '@/components/tasks/TaskEditorModal';
 import { CommandPalette } from '@/components/search/CommandPalette';
 import { FloatingPanel } from '@/components/floating/FloatingPanel';
 import { InstallModal } from '@/components/pwa/InstallModal';
+import { FloatingInstallButton } from '@/components/pwa/FloatingInstallButton';
 import { UpdateBanner } from '@/components/pwa/UpdateBanner';
 import { SettingsView } from '@/components/settings/SettingsView';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -117,6 +118,7 @@ export function NoteNestApp() {
   const [mobileDevice, setMobileDevice] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [floatingInstallDismissed, setFloatingInstallDismissed] = useState(false);
   const [updateRegistration, setUpdateRegistration] = useState<ServiceWorkerRegistration | null>(
     null
   );
@@ -303,6 +305,15 @@ export function NoteNestApp() {
     }
   };
 
+  const handleLockWorkspace = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // Redirect to /unlock even if offline
+    }
+    window.location.assign('/unlock');
+  };
+
   // Workspace counts
   const counts = useMemo(() => {
     const activeNotes = notes.filter((n) => !n.trashed && !n.archived);
@@ -457,6 +468,7 @@ export function NoteNestApp() {
           toast({ message: `Moved note to ${folder?.name ?? 'folder'}` });
         }}
         onOpenInstallModal={() => setInstallModalOpen(true)}
+        onLockWorkspace={() => void handleLockWorkspace()}
       />
 
       {/* Right Column: Update Banner + Top Toolbar + Main Workspace */}
@@ -761,6 +773,20 @@ export function NoteNestApp() {
         isInstalled={isInstalled}
         canPromptInstall={Boolean(deferredPrompt)}
         onTriggerInstall={handleTriggerInstall}
+      />
+
+      <FloatingInstallButton
+        visible={showInstallButton && !floatingInstallDismissed}
+        canPromptInstall={Boolean(deferredPrompt)}
+        shiftLeftForFloatingPanel={fallbackFloatingOpen && !mobileDevice}
+        onClick={() => {
+          if (deferredPrompt) {
+            void handleTriggerInstall();
+          } else {
+            setInstallModalOpen(true);
+          }
+        }}
+        onDismiss={() => setFloatingInstallDismissed(true)}
       />
 
       {/* Destructive Confirmations */}

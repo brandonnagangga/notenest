@@ -64,14 +64,21 @@ npm run typecheck
 npm test
 ```
 
-## Deploying to Vercel
+## Deploying to Vercel (with 6-Digit PIN & Rate Limiting)
 
-NoteNest is pre-configured with `output: "export"` and requires **no environment variables**.
+NoteNest runs on Vercel with Edge Middleware and server-side 6-digit PIN verification + IP rate limiting, while keeping all notes, tasks, and folders **100% local in your browser's IndexedDB**.
 
 1. Push this repository to GitHub.
 2. Go to [vercel.com/new](https://vercel.com/new) and import the `notenest` repository.
-3. Keep the default Next.js settings (Build Command: `npm run build`, Output Directory: `out`).
+3. Add these **Environment Variables** in Vercel (**Settings -> Environment Variables**):
+   - `NOTENEST_ACCESS_PIN`: Your 6-digit numeric access PIN (e.g. `482910`).
+   - `NOTENEST_SESSION_SECRET`: A long random secret string (32+ characters) used to sign HttpOnly session cookies.
 4. Click **Deploy**.
+
+### Security & Rate Limiting
+- Every visitor without a valid signed HttpOnly session cookie is redirected to `/unlock`.
+- Incorrect PIN attempts are rate-limited per IP (5 failed attempts -> 60s lockout, 8+ -> 5 min, 10+ -> 15 min) with `429 Too Many Requests` and `Retry-After` headers.
+- Click **Lock App** in the sidebar at any time to clear your session cookie and return to the PIN screen.
 
 ## Privacy & Local Storage Notice
 

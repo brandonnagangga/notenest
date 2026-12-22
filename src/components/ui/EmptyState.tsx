@@ -23,8 +23,8 @@ export function EmptyState({
       <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
         {icon}
       </div>
-      <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>
-      <p className="mt-1 max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+      <h3 className="text-[18px] font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>
+      <p className="mt-1 max-w-sm text-[13px] font-normal leading-relaxed text-zinc-500 dark:text-zinc-400">
         {description}
       </p>
       {actionLabel && onAction && (

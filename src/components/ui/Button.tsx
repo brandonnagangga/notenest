@@ -22,9 +22,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-2.5 text-xs gap-1.5 rounded-lg',
-  md: 'h-9 px-3.5 text-sm gap-2 rounded-lg',
-  lg: 'h-10 px-4 text-sm gap-2 rounded-xl',
+  sm: 'h-8 px-3 text-[14px] font-medium gap-1.5 rounded-lg',
+  md: 'h-9 px-3.5 text-[14px] font-medium gap-2 rounded-lg',
+  lg: 'h-10 px-4 text-[14px] font-medium gap-2 rounded-xl',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

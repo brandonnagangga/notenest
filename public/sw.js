@@ -1,9 +1,8 @@
-const CACHE_VERSION = 'notenest-v1.0.0';
+const CACHE_VERSION = 'notenest-v1.1.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const PRECACHE_URLS = [
-  '/',
   '/manifest.json',
   '/offline.html',
   '/icons/icon-192.png',
@@ -47,12 +46,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never cache authentication routes or unlock page
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/unlock')) {
+    return;
+  }
+
   // Navigation requests: network-first, falling back to cached '/' then offline.html
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && !response.redirected) {
             const copy = response.clone();
             caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
           }

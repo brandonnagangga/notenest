@@ -148,8 +148,8 @@ export function SettingsView({
     <div className="mx-auto max-w-3xl space-y-6 pb-8">
       {/* APPEARANCE */}
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Appearance</h2>
-        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+        <h2 className="text-[18px] font-semibold text-zinc-900 dark:text-zinc-100">Appearance</h2>
+        <p className="mt-0.5 text-[13px] font-normal text-zinc-500 dark:text-zinc-400">
           Customize theme, layout density, and defaults for new notes.
         </p>
 
@@ -257,7 +257,7 @@ export function SettingsView({
 
       {/* APPLICATION */}
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Application</h2>
+        <h2 className="text-[18px] font-semibold text-zinc-900 dark:text-zinc-100">Application</h2>
         <div className="mt-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -319,7 +319,7 @@ export function SettingsView({
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-2">
           <HardDrive className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Data Management</h2>
+          <h2 className="text-[18px] font-semibold text-zinc-900 dark:text-zinc-100">Data Management</h2>
         </div>
 
         <div className="mt-4 space-y-4">
@@ -423,7 +423,7 @@ export function SettingsView({
       <section className="rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-card dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-2">
           <Shield className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-[18px] font-semibold text-zinc-900 dark:text-zinc-100">
             Privacy & Local Storage Notice
           </h2>
         </div>

@@ -98,12 +98,12 @@ export function Modal({
           <div className="min-w-0">
             <h2
               id="modal-title"
-              className="truncate text-base font-semibold text-zinc-900 dark:text-zinc-100"
+              className="truncate text-[18px] font-semibold text-zinc-900 dark:text-zinc-100"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{description}</p>
+              <p className="mt-0.5 text-[13px] font-normal text-zinc-500 dark:text-zinc-400">{description}</p>
             )}
           </div>
           <div className="flex items-center gap-1">

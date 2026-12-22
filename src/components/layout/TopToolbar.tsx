@@ -66,7 +66,7 @@ export function TopToolbar({
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white md:hidden">
           N
         </span>
-        <h1 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100 md:text-base">
+        <h1 className="truncate text-[18px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[22px]">
           {title}
         </h1>
         {isOffline && (
@@ -103,7 +103,7 @@ export function TopToolbar({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search..."
               aria-label="Filter current view"
-              className="h-8 w-44 rounded-lg border border-zinc-200 bg-zinc-50/80 pl-8 pr-10 text-xs text-zinc-900 placeholder:text-zinc-400 focus:w-56 focus:border-blue-500 focus:bg-white focus:outline-none transition-all dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="h-8 w-44 rounded-lg border border-zinc-200 bg-zinc-50/80 pl-8 pr-10 text-[14px] font-normal text-zinc-900 placeholder:text-zinc-400 focus:w-56 focus:border-blue-500 focus:bg-white focus:outline-none transition-all dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
             <button
               type="button"
@@ -123,7 +123,7 @@ export function TopToolbar({
               value={typeFilter}
               onChange={(e) => onTypeFilterChange(e.target.value as NoteType | 'all')}
               aria-label="Filter by note type"
-              className="hidden h-8 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 lg:block"
+              className="hidden h-8 rounded-lg border border-zinc-200 bg-white px-2.5 text-[14px] font-normal text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 lg:block"
             >
               <option value="all">All types</option>
               {(Object.keys(NOTE_TYPE_LABELS) as NoteType[]).map((t) => (
@@ -140,7 +140,7 @@ export function TopToolbar({
                 onSortChange(field, dir);
               }}
               aria-label="Sort notes"
-              className="hidden h-8 rounded-lg border border-zinc-200 bg-white px-2 text-xs text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 md:block"
+              className="hidden h-8 rounded-lg border border-zinc-200 bg-white px-2.5 text-[14px] font-normal text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 md:block"
             >
               <option value="updatedAt:desc">Recently modified</option>
               <option value="createdAt:desc">Newest created</option>

@@ -254,7 +254,7 @@ export function NoteEditorModal({
             onChange={(e) => void onUpdate(note.id, { title: e.target.value }, { debounced: true })}
             placeholder="Note title..."
             aria-label="Note title"
-            className="w-full bg-transparent text-lg font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+            className="w-full bg-transparent text-[18px] font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
           />
 
           {/* Metadata controls: Type, Folder, Color */}
@@ -268,7 +268,7 @@ export function NoteEditorModal({
                 void onUpdate(note.id, { type: nextType });
               }}
               aria-label="Note type"
-              className="h-8 rounded-lg border border-zinc-200/90 bg-white/80 px-2.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200"
+              className="h-8 rounded-lg border border-zinc-200/90 bg-white/80 px-2.5 text-[14px] font-normal text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200"
             >
               {(Object.keys(NOTE_TYPE_LABELS) as NoteType[]).map((t) => (
                 <option key={t} value={t}>
@@ -282,7 +282,7 @@ export function NoteEditorModal({
               disabled={isTrashed}
               onChange={(e) => void onUpdate(note.id, { folderId: e.target.value || null })}
               aria-label="Assign folder"
-              className="h-8 rounded-lg border border-zinc-200/90 bg-white/80 px-2.5 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200"
+              className="h-8 rounded-lg border border-zinc-200/90 bg-white/80 px-2.5 text-[14px] font-normal text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200"
             >
               <option value="">No folder</option>
               {folders.map((f) => (
@@ -384,7 +384,7 @@ export function NoteEditorModal({
               rows={10}
               placeholder="Start writing..."
               aria-label="Note content"
-              className="min-h-[220px] w-full resize-y rounded-xl border border-zinc-200/70 bg-white/70 p-3.5 text-sm leading-relaxed text-zinc-900 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none dark:border-zinc-700/70 dark:bg-zinc-950/50 dark:text-zinc-100"
+              className="min-h-[220px] w-full resize-y rounded-xl border border-zinc-200/70 bg-white/70 p-3.5 text-[16px] font-normal leading-relaxed text-zinc-900 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none dark:border-zinc-700/70 dark:bg-zinc-950/50 dark:text-zinc-100"
             />
           )}
 

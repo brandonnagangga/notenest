@@ -19,6 +19,7 @@ pnpm-lock.yaml
 
 # local env files
 .env*
+!.env.example
 
 # typescript
 *.tsbuildinfo

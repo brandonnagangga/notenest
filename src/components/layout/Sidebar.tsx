@@ -13,6 +13,7 @@ import {
   Folder as FolderIcon,
   FolderPlus,
   Hash,
+  Lock,
   Pencil,
   Pin,
   Settings,
@@ -52,6 +53,7 @@ interface SidebarProps {
   onReorderFolders: (orderedIds: string[]) => Promise<void>;
   onDropNoteToFolder: (noteId: string, folderId: string) => void;
   onOpenInstallModal: () => void;
+  onLockWorkspace: () => void;
 }
 
 export function Sidebar({
@@ -74,6 +76,7 @@ export function Sidebar({
   onReorderFolders,
   onDropNoteToFolder,
   onOpenInstallModal,
+  onLockWorkspace,
 }: SidebarProps) {
   const [addingFolder, setAddingFolder] = useState(false);
   const [newFolderName, setNewFolderName] = useState('');
@@ -137,7 +140,7 @@ export function Sidebar({
             N
           </span>
           {!collapsed && (
-            <span className="truncate text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <span className="truncate text-[18px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
               NoteNest
             </span>
           )}
@@ -162,7 +165,7 @@ export function Sidebar({
           type="button"
           onClick={onQuickCapture}
           title="Quick Capture (Ctrl/Cmd + Shift + N)"
-          className={`flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-xs font-medium text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 ${
+          className={`flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-[14px] font-medium text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600 ${
             collapsed ? 'h-9 px-0' : 'h-9 px-3'
           }`}
         >
@@ -184,7 +187,7 @@ export function Sidebar({
                   onClick={() => onSelectSection(item.id)}
                   title={collapsed ? item.label : undefined}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     active
                       ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
@@ -319,7 +322,7 @@ export function Sidebar({
                         <button
                           type="button"
                           onClick={() => onSelectFolder(folder.id)}
-                          className="flex min-w-0 flex-1 items-center gap-2 text-left text-xs font-medium"
+                          className="flex min-w-0 flex-1 items-center gap-2 text-left text-[14px] font-medium"
                         >
                           <FolderIcon
                             className="h-3.5 w-3.5 shrink-0"
@@ -416,7 +419,7 @@ export function Sidebar({
             type="button"
             onClick={onOpenInstallModal}
             title="Install NoteNest App"
-            className={`flex w-full items-center gap-2.5 rounded-xl bg-zinc-100 px-2.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 ${
+            className={`flex w-full items-center gap-2.5 rounded-xl bg-zinc-100 px-2.5 py-2 text-[14px] font-medium text-zinc-800 transition-colors hover:bg-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 ${
               collapsed ? 'justify-center px-0' : ''
             }`}
           >
@@ -427,10 +430,22 @@ export function Sidebar({
 
         <button
           type="button"
+          onClick={onLockWorkspace}
+          title={collapsed ? 'Lock Workspace' : undefined}
+          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[14px] font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100 ${
+            collapsed ? 'justify-center px-0' : ''
+          }`}
+        >
+          <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {!collapsed && <span>Lock App</span>}
+        </button>
+
+        <button
+          type="button"
           onClick={() => onSelectSection('settings')}
           title={collapsed ? 'Settings' : undefined}
           aria-current={section === 'settings' ? 'page' : undefined}
-          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors ${
+          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[14px] font-medium transition-colors ${
             section === 'settings'
               ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
               : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'

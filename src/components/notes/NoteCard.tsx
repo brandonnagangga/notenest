@@ -97,7 +97,7 @@ export function NoteCard({
       <div className="min-w-0 flex-1">
         {/* Header row */}
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
+          <h3 className="line-clamp-2 text-[18px] font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
             {note.title || (
               <span className="font-normal italic text-zinc-400 dark:text-zinc-500">
                 Untitled note
@@ -179,7 +179,7 @@ export function NoteCard({
           </div>
         ) : (
           note.plainText && (
-            <p className="mt-1.5 line-clamp-4 whitespace-pre-line text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1.5 line-clamp-4 whitespace-pre-line text-[16px] font-normal leading-relaxed text-zinc-600 dark:text-zinc-400">
               {note.plainText}
             </p>
           )
@@ -224,7 +224,7 @@ export function NoteCard({
           viewMode === 'list' ? 'md:mt-0 md:shrink-0 md:flex-col md:items-end md:border-t-0 md:pt-0' : ''
         }`}
       >
-        <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+        <span className="text-[13px] font-normal text-zinc-500 dark:text-zinc-400">
           {formatRelativeTime(note.updatedAt)}
         </span>
 
