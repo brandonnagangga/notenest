@@ -59,11 +59,11 @@ export async function POST(request: Request) {
 
   const verification = await verifyPinAgainstEnv(pin);
   if (!verification.configured) {
+    console.error('[NoteNest Auth] Access PIN is missing or not a valid 6-digit numeric value.');
     return NextResponse.json(
       {
         ok: false,
-        error:
-          'Access PIN is not configured yet. Set the NOTENEST_ACCESS_PIN (6 digits) environment variable in Vercel and redeploy.',
+        error: 'Access is temporarily unavailable. Please try again later.',
       },
       { status: 503, headers: { 'Cache-Control': 'no-store' } }
     );
