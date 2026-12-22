@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import { ToastProvider } from '@/context/ToastContext';
+import { WorkspaceProvider } from '@/context/WorkspaceContext';
+
+export const metadata: Metadata = {
+  title: 'NoteNest — Personal Productivity Workspace',
+  description:
+    'A lightweight, offline-first, installable productivity workspace for notes, checklists, and daily tasks.',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'NoteNest',
+  },
+  icons: {
+    icon: [
+      { url: '/icons/icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#2563EB',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans">
+        <ToastProvider>
+          <WorkspaceProvider>{children}</WorkspaceProvider>
+        </ToastProvider>
+      </body>
+    </html>
+  );
+}

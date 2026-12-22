@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# testing
+/coverage
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+pnpm-lock.yaml
+
+# local env files
+.env*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
