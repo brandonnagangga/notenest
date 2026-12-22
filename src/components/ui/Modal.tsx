@@ -26,6 +26,9 @@ export function Modal({
   children,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -35,7 +38,7 @@ export function Modal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key === 'Tab' && panel) {
@@ -59,20 +62,24 @@ export function Modal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus first focusable control inside modal
-    requestAnimationFrame(() => {
-      const firstInput = panel?.querySelector<HTMLElement>(
-        'input:not([disabled]), textarea:not([disabled]), [contenteditable="true"], button:not([disabled])'
-      );
+    // Focus first input/editable inside modal body only once when modal opens
+    const rafId = requestAnimationFrame(() => {
+      const targetContainer = bodyRef.current ?? panel;
+      const firstInput =
+        targetContainer?.querySelector<HTMLElement>(
+          'input:not([disabled]), textarea:not([disabled]), [contenteditable="true"]'
+        ) ??
+        panel?.querySelector<HTMLElement>('button:not([disabled])');
       firstInput?.focus();
     });
 
     return () => {
+      cancelAnimationFrame(rafId);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
       prevFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -113,7 +120,7 @@ export function Modal({
             </IconButton>
           </div>
         </div>
-        <div className="flex-1 overflow-y-auto">{children}</div>
+        <div ref={bodyRef} className="flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>
   );
