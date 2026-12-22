@@ -58,6 +58,8 @@ export function TaskWorkspace({
   const [filter, setFilter] = useState<TaskFilter>(initialFilter);
   const [priorityFilter, setPriorityFilter] = useState<TaskPriority | 'all'>('all');
   const [quickTitle, setQuickTitle] = useState('');
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [dragOverStatus, setDragOverStatus] = useState<TaskStatus | null>(null);
 
   const folderMap = useMemo(() => new Map(folders.map((f) => [f.id, f])), [folders]);
 
@@ -119,6 +121,17 @@ export function TaskWorkspace({
     return (
       <div
         key={task.id}
+        draggable={viewMode === 'kanban'}
+        onDragStart={(e) => {
+          if (viewMode !== 'kanban') return;
+          setDraggedTaskId(task.id);
+          e.dataTransfer.setData('text/notenest-task-id', task.id);
+          e.dataTransfer.effectAllowed = 'move';
+        }}
+        onDragEnd={() => {
+          setDraggedTaskId(null);
+          setDragOverStatus(null);
+        }}
         onClick={() => onOpenTask(task)}
         role="button"
         tabIndex={0}
@@ -128,7 +141,13 @@ export function TaskWorkspace({
             onOpenTask(task);
           }
         }}
-        className="group flex cursor-pointer items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3 shadow-card transition-all hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900"
+        className={`group flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3 shadow-card transition-all hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900 ${
+          viewMode === 'kanban'
+            ? draggedTaskId === task.id
+              ? 'cursor-grabbing opacity-50'
+              : 'cursor-grab active:cursor-grabbing'
+            : 'cursor-pointer'
+        }`}
       >
         <button
           type="button"
@@ -360,11 +379,39 @@ export function TaskWorkspace({
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {(['todo', 'in_progress', 'completed'] as TaskStatus[]).map((colStatus) => {
             const colTasks = filteredTasks.filter((t) => t.status === colStatus);
+            const isDropTarget = dragOverStatus === colStatus;
             return (
               <section
                 key={colStatus}
                 aria-label={TASK_STATUS_LABELS[colStatus]}
-                className="flex flex-col gap-2.5 rounded-2xl border border-zinc-200/80 bg-zinc-100/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/40"
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = 'move';
+                  if (dragOverStatus !== colStatus) setDragOverStatus(colStatus);
+                }}
+                onDragLeave={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setDragOverStatus((prev) => (prev === colStatus ? null : prev));
+                  }
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const taskId =
+                    draggedTaskId || e.dataTransfer.getData('text/notenest-task-id');
+                  setDraggedTaskId(null);
+                  setDragOverStatus(null);
+                  if (taskId) {
+                    const source = tasks.find((t) => t.id === taskId);
+                    if (source && source.status !== colStatus) {
+                      onUpdateTaskStatus(taskId, colStatus);
+                    }
+                  }
+                }}
+                className={`flex min-h-[180px] flex-col gap-2.5 rounded-2xl border p-3 transition-colors ${
+                  isDropTarget
+                    ? 'border-blue-400 bg-blue-50/60 ring-2 ring-blue-500/20 dark:border-blue-500 dark:bg-blue-950/30'
+                    : 'border-zinc-200/80 bg-zinc-100/50 dark:border-zinc-800 dark:bg-zinc-900/40'
+                }`}
               >
                 <div className="flex items-center justify-between px-1">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
@@ -374,10 +421,10 @@ export function TaskWorkspace({
                     {colTasks.length}
                   </span>
                 </div>
-                <div className="space-y-2">
+                <div className="flex-1 space-y-2">
                   {colTasks.length === 0 ? (
                     <p className="py-6 text-center text-xs text-zinc-400 dark:text-zinc-500">
-                      No tasks
+                      {isDropTarget ? 'Drop task here' : 'No tasks'}
                     </p>
                   ) : (
                     colTasks.map(renderTaskRow)
