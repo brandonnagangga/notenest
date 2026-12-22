@@ -193,14 +193,24 @@ export function TopToolbar({
 
         {/* Primary Action Button */}
         {section === 'tasks' ? (
-          <Button variant="primary" size="sm" onClick={onNewTask} className="hidden md:inline-flex">
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            New Task
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onNewTask}
+            className="hidden shrink-0 whitespace-nowrap md:inline-flex"
+          >
+            <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            New
           </Button>
         ) : section !== 'settings' ? (
-          <Button variant="primary" size="sm" onClick={onNewNote} className="hidden md:inline-flex">
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            New Note
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onNewNote}
+            className="hidden shrink-0 whitespace-nowrap md:inline-flex"
+          >
+            <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            New
           </Button>
         ) : null}
       </div>
